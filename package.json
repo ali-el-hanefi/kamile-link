@@ -1,0 +1,24 @@
+{
+  "name": "kamile-link",
+  "version": "1.1.0",
+  "description": "Claude Desktop icin al-Maktaba al-Kamila arama eklentisi",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build": "node build.mjs",
+    "pack": "node build.mjs && mcpb pack dist kamile.mcpb"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "esbuild": "^0.28.2",
+    "zod": "^4.6.7"
+  },
+  "private": true
+}
