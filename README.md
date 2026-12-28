@@ -32,6 +32,7 @@ Gereken: Windows ve Claude Desktop'un güncel sürümü. Kütüphane klasörü s
 
 ### Bilinmesi gerekenler
 - **Kütüphaneye asla yazılmaz.** Dizin, kullanıcı klasörünüzdeki `KamileDizini` klasöründedir. Eklenti internete bağlanmaz. Okunan sayfalar cevap için Claude'a gider.
+- Şamile eklentisiyle birlikte kullanılabilir. İsteğinizde "Kâmile'de ara" veya "Şamile'de ara" demeniz iyi olur. Kitap numaraları ortak değildir, aynı eserin ikisinde de çıkması iki ayrı delil sayılmaz.
 - Vefat yılları katalogdan otomatik çıkarılır, hatalı olabilir.
 - Bazı kitapların kütüphanede fihristi yoktur.
 - Sonuç çıkmaması yalnız dizindeki kitaplar için bir bilgidir. Alıntıları kullanmadan önce matbu nüshadan denetleyin.
@@ -62,6 +63,7 @@ You need Windows and an up-to-date Claude Desktop. The library folder is looked 
 ### Good to know
 - **It never writes to the library.** The index is kept in `KamileDizini` in your user folder. The extension itself makes no internet connections; the pages Claude reads are sent to Claude so that it can answer.
 - The extension's own messages are in Turkish. Claude still answers in your language.
+- It can be used alongside a Shamela extension. Tell Claude which library to search. Book ids are not shared, and the same work found in both is one witness, not two.
 - Death years are extracted automatically from the catalogue and can be wrong.
 - Some books have no table of contents in the library.
 - An empty result only tells you about the books you have indexed. Check quotations against a printed edition before using them.
@@ -96,6 +98,7 @@ You need Windows and an up-to-date Claude Desktop. The library folder is looked 
 
 - **لا تكتب الإضافة في مجلد المكتبة أبدا.** ويُحفظ الفهرس في مجلد `KamileDizini` داخل مجلد المستخدم. والإضافة نفسها لا تتصل بالإنترنت، أما الصفحات التي يقرؤها كلود فتُرسل إليه ليجيب عن سؤالك.
 - رسائل الإضافة نفسها بالتركية، ويجيبك كلود بلغتك.
+- يمكن استعمالها مع إضافة المكتبة الشاملة، والأفضل أن تسمّي لكلود المكتبة التي تريد البحث فيها. وأرقام الكتب غير مشتركة بينهما، ووجود الكتاب الواحد في المكتبتين مصدر واحد لا مصدران.
 - سنوات الوفاة مستخرجة آليا من بيانات المكتبة، وقد يقع فيها خطأ.
 - بعض الكتب لا فهرس له في المكتبة.
 - خلوّ النتيجة يخص الكتب المفهرسة عندك وحدها. وراجع النقول على المطبوع قبل الاعتماد عليها.

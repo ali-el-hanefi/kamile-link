@@ -11,7 +11,7 @@ import { openStore, field, MUL, HANEFI, FIRST_BOOK } from './store.js';
 import { Library, findLibrary } from './library.js';
 import { search, searchTitles, scope as resolveScope, chapterEnd, chain, nameToks, nameMatch, nameHit, UserError } from './search.js';
 
-const VERSION = '1.1.0';
+const VERSION = '1.1.1';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const env = (k) => { const v = process.env[k]; return v && !v.includes('${') ? v.trim() : ''; };
 const ROOT = findLibrary(env('KAMILE_LIBRARY'));
@@ -65,16 +65,19 @@ function need(id) { // kitabi getir; dizinde yoksa hemen ekle
 }
 const coverage = () => {
   const n = store.q('SELECT count(*) n FROM books WHERE canon IS NOT NULL').get().n, all = store.q('SELECT count(*) n FROM books').get().n, q = queued();
-  return `Dizinde ${nf(n)} / ${nf(all)} kitap var${q ? `; ${nf(q)} kitap sırada` : ''}.`;
+  return `Kâmile dizininde ${nf(n)} / ${nf(all)} kitap var${q ? `; ${nf(q)} kitap sırada` : ''}.`;
 };
 const scopeNote = (sc) => (sc && !sc.matched ? 'UYARI: Verilen kapsama (müellif/kategori/kitap/vefat yılı) uyan hiç kitap bulunamadı; arama yapılmadı. Bu, "geçmiyor" demek değildir. Müellif adını kamile_find ile denetleyin.' : sc?.missing.length ? `Dikkat: Kapsama giren ${nf(sc.matched)} kitabın ${nf(sc.missing.length)} tanesi henüz dizinde değil, onlarda aranmadı.` : '');
 
-const RULE = 'Aktarım kuralı: Bu metinden naklettiğin her görüş için Arapça ibareyi aynen alıntıla, kitap, cilt ve sayfasını yaz, açıklamasını kullanıcının dilinde yanına ekle. Atladığın yeri (...) ile göster. Çizgi altındaki söz başka müellifin veya muhakkikin olabilir, muhakkikin mukaddimesi de müellifin sözü değildir; çağdaş müelliflerden alıntıyı kısa tut.';
+const RULE = 'Aktarım kuralı: Bu metinden naklettiğin her görüş için Arapça ibareyi aynen alıntıla, kitap, cilt ve sayfasını yaz, açıklamasını kullanıcının dilinde yanına ekle. Atladığın yeri (...) ile göster. Çizgi altındaki söz başka müellifin veya muhakkikin olabilir, muhakkikin mukaddimesi de müellifin sözü değildir; çağdaş müelliflerden alıntıyı kısa tut. Kaynağın Kâmile olduğunu belirt; aynı eser Şamile\'de de çıkarsa bu ikinci bir delil değildir.';
 
 const server = new McpServer({ name: 'kamile', version: VERSION }, {
   instructions: `al-Maktaba al-Kamila (المكتبة الكاملة, ~10,300 Arabic books, very strong in Hanafi works) on the user's computer, read-only.
 - Attribute text to a book only when a tool returned it; never complete a text from memory. Read the page (kamile_read) before quoting from a search snippet.
 - ALWAYS quote the original Arabic wording for every view, evidence or ruling you report, copied exactly from kamile_read output, with book, volume and page; explain it in the user's language next to it. Never replace the Arabic with a paraphrase alone, and never quote Arabic you have not read here. Mark omissions with (...). Keep quotes from modern authors short.
+- Kamile and Shamela (shamela_* tools) are separate libraries. book_id, page_id and title_id from one are meaningless in the other: never pass a Shamela id to a kamile_* tool or the reverse; find the book again by name.
+- The same work found in both libraries is ONE witness, not two. Volume and page numbers can differ between editions; if wordings differ, show both and leave the decision to the printed edition.
+- Say which library (Kamile or Shamela) each quotation comes from. Search the library the user names; if they say both, report the results separately.
 - Search covers only books already in the index. When results are empty or the scope note says books are missing, say so; it proves nothing about the tradition. Add books with kamile_index (ask the user before adding 'hanefi' or 'all').
 - Text below the ____ or ـــــ line may be the editor's footnote OR a hashiya/commentary by another author. Editors' introductions stand in the body text too. Do not attribute either to the main author without checking.
 - Bracketed labels such as [البناية] or [كشف الأسرار] mark where the commentary starts: text before it is the matn, text after it is the commentary.
@@ -101,7 +104,7 @@ const Scope = z.object({
   death_from: z.number().int().optional().describe('Author death year, Hijri.'), death_to: z.number().int().optional(),
 }).optional().describe('Filters; given filters intersect.');
 
-tool('kamile_find', 'Kitap veya müellif bul', 'Find books or authors by (partial) Arabic name in the whole catalogue, indexed or not. Returns book ids.',
+tool('kamile_find', 'Kitap veya müellif bul', 'Find books or authors by (partial) Arabic name in the whole catalogue, indexed or not. Returns book ids, valid only in kamile_* tools (Shamela ids are different).',
   { query: z.string().min(1), type: z.enum(['any', 'book', 'author']).default('any'), limit: limit(15, 50) }, ({ query, type, limit }) => {
     const q = nameToks(query); if (!q.length) throw new UserError('Arapça bir ad yazın.');
     const all = store.q('SELECT bkid,name,author,afull,death,canon,error,cat FROM books').all(), out = [];
@@ -149,7 +152,7 @@ tool('kamile_get_book', 'Kitap bilgisi', 'Catalogue record of a book: bibliograp
     numbering(b), b.skipped ? `UYARI: Dosyadaki ${b.skipped} satır bozuk olduğu için okunamadı.` : '', twins.length ? `Aynı metin şu numaralarda da kayıtlı: ${twins.join(', ')}` : ''];
 });
 
-tool('kamile_search', 'Metinde ara', "Search page text. Ignores tashkeel, hamza, ة/ه and ى/ي differences. match: all = every word anywhere on the page; phrase = consecutive words; near = within distance. In 'all' and 'near', attached prefixes (و ف ب ك ل ال) are also matched unless prefixes=false. A trailing * matches any ending. Then open the relevant pages with kamile_read and quote the original Arabic in the answer; snippets here are only for finding places.",
+tool('kamile_search', 'Metinde ara', "Search page text. Ignores tashkeel, hamza, ة/ه and ى/ي differences. match: all = every word anywhere on the page; phrase = consecutive words; near = within distance. In 'all' and 'near', attached prefixes (و ف ب ك ل ال) are also matched unless prefixes=false. A trailing * matches any ending. Then open the relevant pages with kamile_read and quote the original Arabic in the answer; snippets here are only for finding places. Say the source is Kamile; the same work also found in Shamela is one witness, not two, and ids are not shared between the two libraries.",
   { query: z.string().min(1).describe('Arabic words.'), match: z.enum(['all', 'phrase', 'near']).default('all'), distance: z.number().int().min(0).max(50).default(5).describe("Most words allowed in between, for 'near'."),
     prefixes: z.boolean().optional().describe("Match attached prefixes. Default true for all/near, false for phrase (when true there, first word only)."),
     any_of: z.array(z.string()).optional().describe('OR: at least one of these too.'), none_of: z.array(z.string()).optional().describe('NOT: drop pages holding any of these.'),
@@ -200,7 +203,7 @@ tool('kamile_read', 'Sayfa oku', 'Read a book: consecutive pages from page_id, o
     }
     const rows = store.q('SELECT * FROM pages WHERE rid BETWEEN ? AND ? ORDER BY rid LIMIT ?').all(from, to, n + 1);
     const more = rows.length > n; const show = rows.slice(0, n);
-    const out = [`**${label(b)}** [${b.bkid}]`, ...notes, numbering(b)]; let used = 0, last = -1;
+    const out = [`**${label(b)}** [${b.bkid}] · Kâmile (المكتبة الكاملة)`, ...notes, numbering(b)]; let used = 0, last = -1;
     for (const r of show) {
       const t = store.text(r.z);
       if (used && used + t.length > 60000) break;
