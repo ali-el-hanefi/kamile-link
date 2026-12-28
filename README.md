@@ -4,7 +4,7 @@
 
 ## Türkçe
 
-**المكتبة الكاملة** kütüphanesini Claude'a bağlayan Claude Desktop eklentisi. Claude, bilgisayarınızdaki yaklaşık 10.300 kitapta arar, sayfa okur ve künye verir.
+Kâmile (**المكتبة الكاملة**) kütüphanesini Claude'a bağlayan Claude Desktop eklentisi. Claude, bilgisayarınızdaki yaklaşık 10.300 kitapta arar, sayfa okur ve künye verir.
 
 > Kütüphanenin kendisi bu depoda **yoktur**. Eklenti yalnızca bilgisayarınızda zaten kurulu olan kopyayla çalışır. Bu proje المكتبة الكاملة'nın veya Anthropic'in resmî bir ürünü değildir.
 
