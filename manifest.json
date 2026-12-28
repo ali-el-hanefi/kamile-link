@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "kamile",
   "display_name": "Kâmile Kütüphanesi (المكتبة الكاملة)",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Bilgisayarınızdaki المكتبة الكاملة kütüphanesinde arama, okuma ve künye.",
   "author": {
     "name": "ali-el-hanefi",

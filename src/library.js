@@ -12,19 +12,24 @@ const isLibrary = (d) => { try { return fs.existsSync(path.join(d, 'Files', 'mai
 export function findLibrary(given, roots) {
   if (given && isLibrary(given)) return given;
   const h = os.homedir();
-  roots ??= [...(process.platform === 'win32' ? [...'CDEFGHI'].map((x) => x + ':\\') : []), h, path.join(h, 'Desktop'), path.join(h, 'Documents'), path.join(h, 'Downloads')];
+  const sub = (d) => { try { return fs.readdirSync(d).map((n) => path.join(d, n)); } catch { return []; } };
+  // Mac'te once izin istemeyen yerler: ev klasoru, takili diskler, Wine / CrossOver "C:" suruculeri
+  roots ??= process.platform === 'win32'
+    ? [...[...'CDEFGHI'].map((x) => x + ':\\'), ...['', 'Desktop', 'Documents', 'Downloads'].map((x) => path.join(h, x))]
+    : [h, ...sub('/Volumes'), path.join(h, '.wine', 'drive_c'), ...sub(path.join(h, 'Library', 'Application Support', 'CrossOver', 'Bottles')).map((b) => path.join(b, 'drive_c')),
+      ...['Desktop', 'Documents', 'Downloads'].map((x) => path.join(h, x))];
   for (const r of roots) {
     let names = []; try { names = fs.readdirSync(r); } catch { continue; }
-    for (const n of names.filter((x) => x.includes('المكتبة الكاملة')).sort().reverse()) if (isLibrary(path.join(r, n))) return path.join(r, n);
+    for (const n of names.filter((x) => x.normalize('NFC').includes('المكتبة الكاملة')).sort().reverse()) if (isLibrary(path.join(r, n))) return path.join(r, n);
   }
-  return given || 'C:\\المكتبة الكاملة الإصدار 3';
+  return given || (process.platform === 'win32' ? 'C:\\المكتبة الكاملة الإصدار 3' : path.join(h, 'المكتبة الكاملة الإصدار 3'));
 }
 
 export class Library {
   constructor(root) { this.root = root; this.arch = null; }
   p(...x) { return path.join(this.root, ...x); }
   check() {
-    if (!fs.existsSync(this.p('Files', 'main.mdb'))) throw new Error(`Kütüphane bulunamadı: "${this.root}". İçinde Files\\main.mdb ve Books bulunan klasörü eklentinin ayarlarından seçin.`);
+    if (!fs.existsSync(this.p('Files', 'main.mdb'))) throw new Error(`Kütüphane bulunamadı: "${this.root}". İçinde Files ve Books klasörleri bulunan klasörü eklentinin ayarlarından seçin.`);
   }
   stamp() { const s = fs.statSync(this.p('Files', 'main.mdb')); return `${s.size}:${Math.round(s.mtimeMs)}`; }
 

@@ -1,7 +1,9 @@
 node_modules/
 dist/
+dist-mac/
 *.mcpb
 !/kamile.mcpb
+!/kamile-mac.mcpb
 *.mdb
 *.db
 *.db-*

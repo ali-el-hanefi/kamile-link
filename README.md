@@ -9,12 +9,12 @@ Kâmile (**المكتبة الكاملة**) kütüphanesini Claude'a bağlayan C
 > Kütüphanenin kendisi bu depoda **yoktur**. Eklenti yalnızca bilgisayarınızda zaten kurulu olan kopyayla çalışır. Bu proje المكتبة الكاملة'nın veya Anthropic'in resmî bir ürünü değildir.
 
 ### Kurulum
-1. **[kamile.mcpb dosyasını indirin](https://github.com/ali-el-hanefi/kamile-link/raw/main/kamile.mcpb)**.
-2. Dosyaya çift tıklayın, açılan pencerede **Yükle**'ye basın. Başka program gerekmez.
+1. Bilgisayarınıza uygun dosyayı indirin: **[Windows](https://github.com/ali-el-hanefi/kamile-link/raw/main/kamile.mcpb)** · **[Mac](https://github.com/ali-el-hanefi/kamile-link/raw/main/kamile-mac.mcpb)**
+2. Dosyaya çift tıklayın, açılan pencerede **Yükle**'ye basın. Mac'te bir de kütüphane klasörünü seçmeniz istenir. Başka program gerekmez.
 3. Claude'a "Kâmile dizin durumunu göster" yazın.
 4. "Kâmile'de Hanefi kitaplarını dizine ekle" veya "tamamını dizine ekle" deyin. Dizin arka planda kurulur, Claude kapanırsa sonraki açılışta sürer.
 
-Gereken: Windows ve Claude Desktop'un güncel sürümü. Kütüphane klasörü sürücülerin kökünde aranır, bulunamazsa eklentinin ayarlarından seçilir. Örnek ölçü: 3.120 kitaplık Hanefi ve usul bölümü 8 dakikadan kısa sürdü, 1,8 GB yer tuttu.
+Gereken: Windows veya Mac ve Claude Desktop'un güncel sürümü. Windows'ta kütüphane klasörü sürücülerin kökünde aranır, bulunamazsa eklentinin ayarlarından seçilir. Mac'te kütüphane programının çalışması gerekmez, içinde `Books` ve `Files` bulunan klasörün Mac'e kopyalanmış olması yeterlidir. Örnek ölçü: 3.120 kitaplık Hanefi ve usul bölümü 8 dakikadan kısa sürdü, 1,8 GB yer tuttu.
 
 ### Neler yapar?
 | Araç | İş |
@@ -45,12 +45,12 @@ A Claude Desktop extension that connects Claude to your own copy of **al-Maktaba
 > The library itself is **not** in this repository. The extension only works with a copy already on your computer. This is not an official product of al-Maktaba al-Kamila or of Anthropic.
 
 ### Installation
-1. **[Download kamile.mcpb](https://github.com/ali-el-hanefi/kamile-link/raw/main/kamile.mcpb)**.
-2. Double-click it and press **Install**. No other software is needed.
+1. Download the file for your computer: **[Windows](https://github.com/ali-el-hanefi/kamile-link/raw/main/kamile.mcpb)** · **[Mac](https://github.com/ali-el-hanefi/kamile-link/raw/main/kamile-mac.mcpb)**
+2. Double-click it and press **Install**. On a Mac you are also asked to choose the library folder. No other software is needed.
 3. Ask Claude: "Show the Kamile index status."
 4. Then ask: "Add the Hanafi books to the Kamile index", or "Add the whole library". Indexing runs in the background and resumes if Claude is closed.
 
-You need Windows and an up-to-date Claude Desktop. The library folder is looked for on your drives; if it is not found, choose it in the extension's settings. As a guide, indexing the 3,120 Hanafi and usul records took under 8 minutes and 1.8 GB on one PC.
+You need Windows or a Mac, and an up-to-date Claude Desktop. On Windows the library folder is looked for on your drives; if it is not found, choose it in the extension's settings. On a Mac the library's own program does not have to run: a copy of the folder that contains `Books` and `Files` is enough. As a guide, indexing the 3,120 Hanafi and usul records took under 8 minutes and 1.8 GB on one PC.
 
 ### What it does
 - Finds books, authors and categories.
@@ -78,12 +78,12 @@ You need Windows and an up-to-date Claude Desktop. The library folder is looked 
 
 ### التثبيت
 
-1. **[نزّل الملف kamile.mcpb](https://github.com/ali-el-hanefi/kamile-link/raw/main/kamile.mcpb)**.
-2. انقر عليه نقرا مزدوجا ثم اضغط زر التثبيت (**Install**)، ولا حاجة إلى برنامج آخر.
+1. نزّل الملف المناسب لجهازك: **[ويندوز](https://github.com/ali-el-hanefi/kamile-link/raw/main/kamile.mcpb)** · **[ماك](https://github.com/ali-el-hanefi/kamile-link/raw/main/kamile-mac.mcpb)**
+2. انقر عليه نقرا مزدوجا ثم اضغط زر التثبيت (**Install**). وفي ماك يُطلب منك أيضا اختيار مجلد المكتبة. ولا حاجة إلى برنامج آخر.
 3. اكتب لكلود: «اعرض حالة فهرس الكاملة».
 4. ثم اكتب: «أضف كتب الحنفية إلى فهرس الكاملة» أو «أضف المكتبة كلها». تجري الفهرسة في الخلفية، وتُستأنف من حيث توقفت إن أُغلق البرنامج.
 
-يلزمك نظام ويندوز ونسخة حديثة من Claude Desktop. وتبحث الإضافة عن مجلد المكتبة في أقراص الجهاز، فإن لم تجده فاختره من إعدادات الإضافة. وللتقدير: استغرقت فهرسة 3120 سجلا من كتب الحنفية والأصول أقل من 8 دقائق على أحد الأجهزة، وشغلت 1.8 غيغابايت.
+يلزمك جهاز ويندوز أو ماك ونسخة حديثة من Claude Desktop. وتبحث الإضافة في ويندوز عن مجلد المكتبة في أقراص الجهاز، فإن لم تجده فاختره من إعدادات الإضافة. أما في ماك فلا يلزم تشغيل برنامج المكتبة نفسه، ويكفي نسخ المجلد الذي فيه `Books` و`Files` إلى الجهاز. وللتقدير: استغرقت فهرسة 3120 سجلا من كتب الحنفية والأصول أقل من 8 دقائق على أحد الأجهزة، وشغلت 1.8 غيغابايت.
 
 ### ماذا تفعل؟
 
@@ -110,7 +110,7 @@ Node.js 22.16+
 ```
 npm install
 npm test        # no library files needed
-npm run pack    # builds kamile.mcpb
+npm run pack    # builds kamile.mcpb and kamile-mac.mcpb
 ```
 `src/jet3.js` reads the Access 97 files, `src/library.js` knows the library's layout, `src/store.js` keeps the index, `src/search.js` searches.
 

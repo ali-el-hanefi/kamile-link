@@ -1,14 +1,14 @@
 {
   "name": "kamile-link",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Claude Desktop icin al-Maktaba al-Kamila arama eklentisi",
   "directories": {
     "test": "test"
   },
   "scripts": {
-    "test": "node --test test/*.test.mjs",
     "build": "node build.mjs",
-    "pack": "node build.mjs && mcpb pack dist kamile.mcpb"
+    "test": "node build.mjs && node --test test/*.test.mjs",
+    "pack": "node build.mjs && mcpb pack dist kamile.mcpb && mcpb pack dist-mac kamile-mac.mcpb"
   },
   "keywords": [],
   "author": "",

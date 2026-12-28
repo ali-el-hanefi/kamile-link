@@ -1,0 +1,22 @@
+name: test
+on: push
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npm test
+      # Claude Desktop'un kullandigi motorla da calistir
+      - run: npm install --no-save --no-audit electron@45.8.2 && node node_modules/electron/install.js
+      - shell: bash
+        run: KAMILE_RUNTIME="$(node -p "require('electron')")" npm test
