@@ -2,11 +2,11 @@
   "manifest_version": "0.3",
   "name": "kamile",
   "display_name": "Kâmile Kütüphanesi (المكتبة الكاملة)",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Bilgisayarınızdaki المكتبة الكاملة kütüphanesinde arama, okuma ve künye.",
   "author": {
-    "name": "alisbot",
-    "url": "https://github.com/alisbot"
+    "name": "ali-el-hanefi",
+    "url": "https://github.com/ali-el-hanefi"
   },
   "server": {
     "type": "node",
@@ -81,10 +81,10 @@
     }
   },
   "license": "MIT",
-  "homepage": "https://github.com/alisbot/kamile-link",
+  "homepage": "https://github.com/ali-el-hanefi/kamile-link",
   "repository": {
     "type": "git",
-    "url": "https://github.com/alisbot/kamile-link"
+    "url": "https://github.com/ali-el-hanefi/kamile-link"
   },
   "keywords": [
     "islamic-studies",

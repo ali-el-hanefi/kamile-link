@@ -11,7 +11,7 @@ import { openStore, field, MUL, HANEFI, FIRST_BOOK } from './store.js';
 import { Library, findLibrary } from './library.js';
 import { search, searchTitles, scope as resolveScope, chapterEnd, chain, nameToks, nameMatch, nameHit, UserError } from './search.js';
 
-const VERSION = '1.1.1';
+const VERSION = '1.1.2';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const env = (k) => { const v = process.env[k]; return v && !v.includes('${') ? v.trim() : ''; };
 const ROOT = findLibrary(env('KAMILE_LIBRARY'));

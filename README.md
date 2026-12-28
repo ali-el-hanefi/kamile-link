@@ -9,7 +9,7 @@ Kâmile (**المكتبة الكاملة**) kütüphanesini Claude'a bağlayan C
 > Kütüphanenin kendisi bu depoda **yoktur**. Eklenti yalnızca bilgisayarınızda zaten kurulu olan kopyayla çalışır. Bu proje المكتبة الكاملة'nın veya Anthropic'in resmî bir ürünü değildir.
 
 ### Kurulum
-1. **[kamile.mcpb dosyasını indirin](https://github.com/alisbot/kamile-link/raw/main/kamile.mcpb)**.
+1. **[kamile.mcpb dosyasını indirin](https://github.com/ali-el-hanefi/kamile-link/raw/main/kamile.mcpb)**.
 2. Dosyaya çift tıklayın, açılan pencerede **Yükle**'ye basın. Başka program gerekmez.
 3. Claude'a "Kâmile dizin durumunu göster" yazın.
 4. "Kâmile'de Hanefi kitaplarını dizine ekle" veya "tamamını dizine ekle" deyin. Dizin arka planda kurulur, Claude kapanırsa sonraki açılışta sürer.
@@ -45,7 +45,7 @@ A Claude Desktop extension that connects Claude to your own copy of **al-Maktaba
 > The library itself is **not** in this repository. The extension only works with a copy already on your computer. This is not an official product of al-Maktaba al-Kamila or of Anthropic.
 
 ### Installation
-1. **[Download kamile.mcpb](https://github.com/alisbot/kamile-link/raw/main/kamile.mcpb)**.
+1. **[Download kamile.mcpb](https://github.com/ali-el-hanefi/kamile-link/raw/main/kamile.mcpb)**.
 2. Double-click it and press **Install**. No other software is needed.
 3. Ask Claude: "Show the Kamile index status."
 4. Then ask: "Add the Hanafi books to the Kamile index", or "Add the whole library". Indexing runs in the background and resumes if Claude is closed.
@@ -78,7 +78,7 @@ You need Windows and an up-to-date Claude Desktop. The library folder is looked 
 
 ### التثبيت
 
-1. **[نزّل الملف kamile.mcpb](https://github.com/alisbot/kamile-link/raw/main/kamile.mcpb)**.
+1. **[نزّل الملف kamile.mcpb](https://github.com/ali-el-hanefi/kamile-link/raw/main/kamile.mcpb)**.
 2. انقر عليه نقرا مزدوجا ثم اضغط زر التثبيت (**Install**)، ولا حاجة إلى برنامج آخر.
 3. اكتب لكلود: «اعرض حالة فهرس الكاملة».
 4. ثم اكتب: «أضف كتب الحنفية إلى فهرس الكاملة» أو «أضف المكتبة كلها». تجري الفهرسة في الخلفية، وتُستأنف من حيث توقفت إن أُغلق البرنامج.
