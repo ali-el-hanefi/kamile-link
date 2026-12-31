@@ -9,6 +9,11 @@ Kâmile (**المكتبة الكاملة**) kütüphanesini Claude'a bağlayan C
 > Kütüphanenin kendisi bu depoda **yoktur**. Eklenti yalnızca bilgisayarınızda zaten kurulu olan kopyayla çalışır. Bu proje المكتبة الكاملة'nın veya Anthropic'in resmî bir ürünü değildir.
 
 ### Kurulum
+
+**Windows için kolay kurulum:** [Kurulum aracının son GitHub Actions çıktısını](https://github.com/ali-el-hanefi/kamile-link/actions/workflows/build-installers.yml) açın. En son başarılı `Build desktop installer` çalışmasının `KamileLinkSetup-windows-x64` adlı artifact'ini indirin, ZIP'i çıkarın ve `KamileLinkSetup.exe` dosyasını çalıştırın. Claude Desktop açıldığında kendi **Yükle / Install** onayını tamamlayın. Bu yardımcı Windows'ta kullanıcı tarafından denenmiştir.
+
+**Mac:** Şimdilik aşağıdaki MCPB dosyasını Claude Desktop üzerinden kurun. Deneysel yardımcı henüz gerçek macOS cihazında doğrulanmadı.
+
 1. Bilgisayarınıza uygun dosyayı indirin: **[Windows](https://github.com/ali-el-hanefi/kamile-link/raw/main/kamile.mcpb)** · **[Mac](https://github.com/ali-el-hanefi/kamile-link/raw/main/kamile-mac.mcpb)**
 2. Dosyaya çift tıklayın, açılan pencerede **Yükle**'ye basın. Mac'te bir de kütüphane klasörünü seçmeniz istenir. Başka program gerekmez.
 3. Claude'a "Kâmile dizin durumunu göster" yazın.
