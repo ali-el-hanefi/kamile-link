@@ -1,0 +1,87 @@
+name: Build desktop installer
+
+on:
+  push:
+    branches: [main, "feat/desktop-installer-bridge"]
+    tags: ["v*"]
+    paths:
+      - "installer/windows/**"
+      - "installer/macos/**"
+      - ".github/workflows/build-installers.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.23.x"
+      - name: Build Windows x64 installer
+        shell: pwsh
+        run: |
+          gofmt -w installer/windows/main.go
+          go build -trimpath -ldflags="-s -w -H windowsgui" -o KamileLinkSetup.exe ./installer/windows/main.go
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: KamileLinkSetup-windows-x64
+          path: KamileLinkSetup.exe
+          if-no-files-found: error
+          retention-days: 30
+
+  macos-script:
+    runs-on: macos-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Package experimental macOS script
+        run: |
+          chmod +x installer/macos/install-macos.command
+          ditto -c -k --sequesterRsrc --keepParent installer/macos/install-macos.command KamileLink-macOS-experimental.zip
+      - name: Upload experimental script
+        uses: actions/upload-artifact@v4
+        with:
+          name: KamileLink-macOS-experimental
+          path: KamileLink-macOS-experimental.zip
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: KamileLinkSetup-windows-x64
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<'NOTES'
+          ## Windows kurulumu
+          1. **KamileLinkSetup.exe** dosyasını indirip çalıştırın. Windows uyarırsa: **Ek bilgi → Yine de çalıştır** (dosya imzasızdır).
+          2. Claude'da açılan pencerede **Yükle / Install** deyin.
+          3. Claude'a "Kâmile dizin durumunu göster" yazın.
+
+          Claude Desktop kurulu olmalı; ilk kurulumda internet gerekir. Kütüphanenin kendisi pakete dahil değildir.
+
+          `kamile.mcpb` ve `kamile-mac.mcpb` elle kurmak isteyenler içindir.
+          NOTES
+          FILES="KamileLinkSetup.exe kamile.mcpb kamile-mac.mcpb"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" $FILES --clobber
+            gh release edit "$GITHUB_REF_NAME" --notes-file notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" $FILES --title "Kâmile Link $GITHUB_REF_NAME" --notes-file notes.md --verify-tag
+          fi
