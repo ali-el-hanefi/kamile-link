@@ -3,6 +3,7 @@ name: Build desktop installer
 on:
   push:
     branches: [main, "feat/desktop-installer-bridge"]
+    tags: ["v*"]
     paths:
       - "installer/windows/**"
       - "installer/macos/**"
@@ -51,3 +52,30 @@ jobs:
           path: KamileLink-macOS-experimental.zip
           if-no-files-found: error
           retention-days: 30
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: KamileLinkSetup-windows-x64
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<'NOTES'
+          ## Windows kurulumu
+          1. **KamileLinkSetup.exe** dosyasını indirip çalıştırın. Windows uyarırsa: **Ek bilgi → Yine de çalıştır** (dosya imzasızdır).
+          2. Claude'da açılan pencerede **Yükle / Install** deyin.
+          3. Claude'a "Kâmile dizin durumunu göster" yazın.
+
+          Claude Desktop kurulu olmalı; ilk kurulumda internet gerekir. Kütüphanenin kendisi pakete dahil değildir.
+
+          `kamile.mcpb` ve `kamile-mac.mcpb` elle kurmak isteyenler içindir.
+          NOTES
+          gh release create "$GITHUB_REF_NAME" KamileLinkSetup.exe kamile.mcpb kamile-mac.mcpb --title "Kâmile Link $GITHUB_REF_NAME" --notes-file notes.md --verify-tag
