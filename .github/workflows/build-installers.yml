@@ -78,4 +78,10 @@ jobs:
 
           `kamile.mcpb` ve `kamile-mac.mcpb` elle kurmak isteyenler içindir.
           NOTES
-          gh release create "$GITHUB_REF_NAME" KamileLinkSetup.exe kamile.mcpb kamile-mac.mcpb --title "Kâmile Link $GITHUB_REF_NAME" --notes-file notes.md --verify-tag
+          FILES="KamileLinkSetup.exe kamile.mcpb kamile-mac.mcpb"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" $FILES --clobber
+            gh release edit "$GITHUB_REF_NAME" --notes-file notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" $FILES --title "Kâmile Link $GITHUB_REF_NAME" --notes-file notes.md --verify-tag
+          fi
